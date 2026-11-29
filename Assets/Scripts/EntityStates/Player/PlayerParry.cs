@@ -23,7 +23,7 @@ namespace CuttingEdge.EntityStates.Player
             healthComponent = GetComponent<HealthComponent>();
             healthComponent.onHit += Parry;
             parrying = true;
-            EffectManager.SimpleEffect(Resources.Load<GameObject>("ParryEffect"), transform.position + new Vector3(1, 1, 1), Quaternion.identity);
+            EffectManager.SimpleEffect(Resources.Load<GameObject>("ParryEffect"), transform.position, Quaternion.identity);
             PlayAnimation("AimCut");
         }
         public override void FixedUpdate()

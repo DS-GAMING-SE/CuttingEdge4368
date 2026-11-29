@@ -13,18 +13,23 @@ namespace CuttingEdge
     {
         private static GameObject tutorialCanvas;
         private static GameObject textBox;
+        private static TimeScaleManager.TimeScaleOverride timeScaleOverride;
+        private static bool inSlowMo;
+        private const float MINIMUM_SLOW_MO_TUTORIAL_DURATION = 1f;
+        private static bool shownShieldTutorial = false;
         [RuntimeInitializeOnLoadMethod]
         private static void Initialize()
         {
             EnemyManager.onEnemiesDefeated += (num) => { if (InstanceTracker.Any<EnemyController>()) return; HideTutorialTextBox(); };
             EntityStates.GameStates.Gameplay.onGameStarted += () =>
-            { SpawnTutorialTextBox("Click and drag to aim a cut attack. Release to cut all enemies between the two points."); };
+            { SpawnTutorialTextBox("Click and drag to aim a cut attack. Release to cut all enemies between the two points.", false); };
             EnemyManager.onWaveStarted += (wave) =>
             {
                 switch (wave)
                 {
                     case 1:
                         SpawnTutorialTextBox("Dodge attacks with WASD.");
+                        shownShieldTutorial = false;
                         break;
                     case 5:
                         SpawnTutorialTextBox("Right click to parry incoming projectiles, sending them back towards where you're aiming.");
@@ -33,10 +38,23 @@ namespace CuttingEdge
             };
             CutManager.onCut += (result) =>
             {
-                if (result == CutManager.CutResults.Blocked) SpawnTutorialTextBox("Shielded enemies block all cutting attacks. Right click to parry a projectile into the shield to break it.");
+                if (result == CutManager.CutResults.Blocked)
+                {
+                    SpawnTutorialTextBox("Shielded enemies block all cutting attacks. Right click to parry a projectile into the shield to break it.", !shownShieldTutorial);
+                    shownShieldTutorial = true;
+                }
+            };
+            CuttingEdgeApplication.onUpdate += () =>
+            {
+                if (inSlowMo && Time.realtimeSinceStartup > MINIMUM_SLOW_MO_TUTORIAL_DURATION + timeScaleOverride.fadeInStartTime &&
+                (UnityEngine.Input.GetMouseButtonDown(0) || UnityEngine.Input.GetMouseButtonDown(1)))
+                {
+                    TimeScaleManager.RemoveTimeScaleOverride(timeScaleOverride, 0f);
+                    inSlowMo = false;
+                }
             };
         }
-        public static void SpawnTutorialTextBox(string text)
+        public static void SpawnTutorialTextBox(string text, bool allowSloMo = true)
         {
             if (!tutorialCanvas) 
             {
@@ -45,6 +63,11 @@ namespace CuttingEdge
             }
             textBox.SetActive(true);
             textBox.transform.Find("Text").GetComponent<TextMeshProUGUI>().text = text;
+            if (SettingsManager.slowMoTutorials && EnemyManager.instance.enemiesActive && allowSloMo && !inSlowMo)
+            {
+                timeScaleOverride = TimeScaleManager.AddTimeScaleOverride(0.3f, 1f, 0.4f, TimeScaleManager.Priority.Low);
+                inSlowMo = true;
+            }
         }
         public static void HideTutorialTextBox()
         {

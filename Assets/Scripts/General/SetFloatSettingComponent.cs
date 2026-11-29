@@ -7,17 +7,17 @@ using UnityEngine.Events;
 
 namespace CuttingEdge
 {
-    public class SetSettingComponent : MonoBehaviour
+    public class SetFloatSettingComponent : MonoBehaviour
     {
-        public SettingsManager.Setting targetSetting;
+        public SettingsManager.FloatSetting targetSetting;
         public UnityEvent<float> updateSettingOnStart;
         private void Start()
         {
-            updateSettingOnStart?.Invoke(SettingsManager.GetSetting(targetSetting));
+            updateSettingOnStart?.Invoke(SettingsManager.GetFloatSetting(targetSetting));
         }
         public void SetSetting(float value)
         {
-            SettingsManager.SetSetting(value, targetSetting);
+            SettingsManager.SetFloatSetting(value, targetSetting);
         }
     }
 }

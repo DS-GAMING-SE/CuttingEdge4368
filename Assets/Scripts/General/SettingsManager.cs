@@ -11,33 +11,56 @@ namespace CuttingEdge
     {
         public static float sfxVolume = 1f;
         public static float musicVolume = 0.5f;
-        public static void SetSetting(float value, Setting setting)
+        public static bool slowMoTutorials = true;
+        public static void SetFloatSetting(float value, FloatSetting setting)
         {
             switch (setting)
             {
-                case Setting.SFXVolume:
+                case FloatSetting.SFXVolume:
                     sfxVolume = value;
                     break;
-                case Setting.MusicVolume:
+                case FloatSetting.MusicVolume:
                     MusicManager.instance.volume = value;
                     break;
             }
         }
-        public static float GetSetting(Setting setting)
+        public static void SetBoolSetting(bool value, BoolSetting setting)
         {
             switch (setting)
             {
-                case Setting.SFXVolume:
+                case BoolSetting.SlowMoTutorials:
+                    slowMoTutorials = value;
+                    break;
+            }
+        }
+        public static float GetFloatSetting(FloatSetting setting)
+        {
+            switch (setting)
+            {
+                case FloatSetting.SFXVolume:
                     return sfxVolume;
-                case Setting.MusicVolume:
+                case FloatSetting.MusicVolume:
                     return musicVolume;
             }
             return -1f;
         }
-        public enum Setting
+        public static bool GetBoolSetting(BoolSetting setting)
+        {
+            switch (setting)
+            {
+                case BoolSetting.SlowMoTutorials:
+                    return slowMoTutorials;
+            }
+            return false;
+        }
+        public enum FloatSetting
         {
             SFXVolume,
-            MusicVolume,
+            MusicVolume
+        }
+        public enum BoolSetting
+        {
+            SlowMoTutorials
         }
     }
 }

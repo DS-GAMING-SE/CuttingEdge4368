@@ -343,6 +343,7 @@ MonoBehaviour:
   hitSoundEffect: {fileID: 8300000, guid: 06e68b50b620b1e4eb4f8685fc0471aa, type: 3}
   deathSoundEffect: {fileID: 8300000, guid: ec7d7f9716c8bee41bb875b5e132b3d0, type: 3}
   healthBarPrefab: {fileID: 6827702632974009203, guid: b3c9252c71e3b1e4c820d32f65701db1, type: 3}
+  onlyShowHealthBarDuringGameplay: 1
 --- !u!114 &3913239158197852647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -990,7 +991,7 @@ Transform:
   - {fileID: 2257114414347884344}
   - {fileID: 8168571214792177756}
   - {fileID: 8857172768115526574}
-  - {fileID: 2024391422232345277}
+  - {fileID: 3138448877546765525}
   m_Father: {fileID: 3189586929422461688}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: -19.627893, y: 34.742836, z: 29.163502}
@@ -2601,89 +2602,6 @@ Transform:
   m_Father: {fileID: 6671331121686757461}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: -0.0000035594355, y: 0.0000057813663, z: 70.97132}
---- !u!1 &8421725419316143849
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2024391422232345277}
-  - component: {fileID: 5980887790575240550}
-  - component: {fileID: 4205190833438902124}
-  m_Layer: 0
-  m_Name: SwordModel
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2024391422232345277
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8421725419316143849}
-  m_LocalRotation: {x: -0.07273104, y: -0.24733767, z: -0.218443, w: 0.94117844}
-  m_LocalPosition: {x: -0.222, y: 0.175, z: -0.112}
-  m_LocalScale: {x: 0.67, y: 0.07, z: 0.01}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1613768931309248664}
-  m_RootOrder: 5
-  m_LocalEulerAnglesHint: {x: -14.18, y: -26.579, z: -22.768}
---- !u!33 &5980887790575240550
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8421725419316143849}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &4205190833438902124
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8421725419316143849}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &8471155250222131923
 GameObject:
   m_ObjectHideFlags: 0
@@ -2780,3 +2698,65 @@ Transform:
   m_Father: {fileID: 4887027142781702538}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 77.92281, y: -66.89483, z: -71.07354}
+--- !u!1001 &4627143541871452666
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1613768931309248664}
+    m_Modifications:
+    - target: {fileID: 6985989593022072725, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+      propertyPath: m_Name
+      value: SciFiSword
+      objectReference: {fileID: 0}
+    - target: {fileID: 7762209221002157359, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+      propertyPath: m_RootOrder
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7762209221002157359, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.134
+      objectReference: {fileID: 0}
+    - target: {fileID: 7762209221002157359, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.009
+      objectReference: {fileID: 0}
+    - target: {fileID: 7762209221002157359, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.093
+      objectReference: {fileID: 0}
+    - target: {fileID: 7762209221002157359, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.11584503
+      objectReference: {fileID: 0}
+    - target: {fileID: 7762209221002157359, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.56284505
+      objectReference: {fileID: 0}
+    - target: {fileID: 7762209221002157359, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.80595255
+      objectReference: {fileID: 0}
+    - target: {fileID: 7762209221002157359, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.14221798
+      objectReference: {fileID: 0}
+    - target: {fileID: 7762209221002157359, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 5.672
+      objectReference: {fileID: 0}
+    - target: {fileID: 7762209221002157359, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 159.603
+      objectReference: {fileID: 0}
+    - target: {fileID: 7762209221002157359, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -70.879
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+--- !u!4 &3138448877546765525 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7762209221002157359, guid: 0a63d7a42f093f24cbe46e87652c2493, type: 3}
+  m_PrefabInstance: {fileID: 4627143541871452666}
+  m_PrefabAsset: {fileID: 0}
