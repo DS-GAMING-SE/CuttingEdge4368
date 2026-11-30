@@ -6,12 +6,14 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace CuttingEdge
 {
     public static class TutorialManager
     {
         private static GameObject tutorialCanvas;
+        private static Image darkTint;
         private static GameObject textBox;
         private static TimeScaleManager.TimeScaleOverride timeScaleOverride;
         private static bool inSlowMo;
@@ -49,6 +51,7 @@ namespace CuttingEdge
                 if (inSlowMo && Time.realtimeSinceStartup > MINIMUM_SLOW_MO_TUTORIAL_DURATION + timeScaleOverride.fadeInStartTime &&
                 (UnityEngine.Input.GetMouseButtonDown(0) || UnityEngine.Input.GetMouseButtonDown(1)))
                 {
+                    darkTint.CrossFadeAlpha(0f, 0f, true);
                     TimeScaleManager.RemoveTimeScaleOverride(timeScaleOverride, 0f);
                     inSlowMo = false;
                 }
@@ -59,14 +62,20 @@ namespace CuttingEdge
             if (!tutorialCanvas) 
             {
                 tutorialCanvas = GameObject.Instantiate(Resources.Load<GameObject>("TutorialCanvas"));
-                textBox = tutorialCanvas.transform.GetChild(0).gameObject;
+                darkTint = tutorialCanvas.transform.GetChild(0).GetComponent<Image>();
+                textBox = tutorialCanvas.transform.GetChild(1).gameObject;
             }
             textBox.SetActive(true);
             textBox.transform.Find("Text").GetComponent<TextMeshProUGUI>().text = text;
             if (SettingsManager.slowMoTutorials && EnemyManager.instance.enemiesActive && allowSloMo && !inSlowMo)
             {
-                timeScaleOverride = TimeScaleManager.AddTimeScaleOverride(0.3f, 1f, 0.4f, TimeScaleManager.Priority.Low);
+                darkTint.CrossFadeAlpha(0.75f, 0.4f, true);
+                timeScaleOverride = TimeScaleManager.AddTimeScaleOverride(0.15f, 1f, 0.4f, TimeScaleManager.Priority.Low);
                 inSlowMo = true;
+            }
+            else
+            {
+                darkTint.CrossFadeAlpha(0f, 0f, true);
             }
         }
         public static void HideTutorialTextBox()

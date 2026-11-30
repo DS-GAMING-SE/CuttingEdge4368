@@ -166,6 +166,7 @@ namespace CuttingEdge
             destroyOnEndOfFrame = false;
             suppressPlaneCheckTimer = 0f;
             startDistanceToTarget = -1f;
+            projectileCollider.enabled = true;
             OnReset?.Invoke();
         }
         private void UpdateOnPlane()
@@ -181,9 +182,15 @@ namespace CuttingEdge
             }
             else if (onPlane)
             {
+                projectileCollider.enabled = false;
                 onPlane = false;
-                OnLeftTargetPlane?.Invoke();
+                StartCoroutine(LeavePlaneOnSlightDelay());
             }
+        }
+        private IEnumerator LeavePlaneOnSlightDelay()
+        {
+            yield return new WaitForSeconds(0.05f);
+            if (!onPlane && gameObject.activeSelf) OnLeftTargetPlane?.Invoke();
         }
 
         private void UpdateIndicators()

@@ -15,6 +15,7 @@ namespace CuttingEdge
         private static void Initialize()
         {
             CuttingEdgeApplication.onUpdate += Update;
+            SceneManager.activeSceneChanged += (scene1, scene2) => { timeScaleInstances.Clear(); };
         }
         public static TimeScaleOverride AddTimeScaleOverride(float timeScale, float weight, float fadeInDuration, Priority priority)
         {

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7422617928927990463}
   - component: {fileID: 3153112720112159428}
   - component: {fileID: 6270829338976514426}
+  - component: {fileID: 8325832727410372083}
   m_Layer: 0
   m_Name: Sphere
   m_TagString: Untagged
@@ -83,6 +84,46 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8325832727410372083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7739357041115413423}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0014408502cff4846a6cce9477c64fb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  propertyName: _AlphaBoost
+  propertyCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.67
+      inSlope: -0.5840135
+      outSlope: -0.5840135
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.0859375
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -0.6493415
+      outSlope: -0.6493415
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.08281249
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  disableOnEnd: 1
+  targetRenderer: {fileID: 6270829338976514426}
+  duration: 0.08
 --- !u!1 &7948682302518157428
 GameObject:
   m_ObjectHideFlags: 0
@@ -5029,6 +5070,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 8325832727410372083}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   OnReset:
     m_PersistentCalls:
       m_Calls:
@@ -5036,6 +5089,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
         m_MethodName: set_enabled
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8325832727410372083}
+        m_TargetAssemblyTypeName: AnimateShaderProperty, Assembly-CSharp
+        m_MethodName: set_alpha
+        m_Mode: 4
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -5072,7 +5137,7 @@ Rigidbody:
   m_IsKinematic: 1
   m_Interpolate: 1
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!114 &1144584821682784286
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5098,5 +5163,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe56d731709f1e947be556c7b637fe37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  duration: 0.2
+  duration: 0.1
   disableOnEnd: 1

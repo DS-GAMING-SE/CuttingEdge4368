@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: matTutorialHighlight
+  m_Name: matUIContainerHightlight
   m_Shader: {fileID: -6465566751694194690, guid: 32af7f4ce4e4a2c40af4323549eee36f, type: 3}
   m_ValidKeywords:
   - _BUILTIN_SURFACE_TYPE_TRANSPARENT
@@ -75,7 +75,7 @@ Material:
     m_Floats:
     - SOFTPARTICLES: 0
     - _AlphaBias: 0
-    - _AlphaBoost: 0.67
+    - _AlphaBoost: 0.48
     - _BUILTIN_AlphaClip: 0
     - _BUILTIN_Blend: 2
     - _BUILTIN_CullMode: 2
@@ -87,7 +87,7 @@ Material:
     - _BUILTIN_ZTest: 8
     - _BUILTIN_ZWrite: 0
     - _BUILTIN_ZWriteControl: 0
-    - _Boost: 5
+    - _Boost: 1
     - _BumpScale: 1
     - _Cutoff: 0.5
     - _DepthOffset: 0
@@ -115,7 +115,7 @@ Material:
     - _Cloud2Scroll: {r: 0, g: 0, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _TintColor: {r: 1, g: 1, b: 1, a: 1}
+    - _TintColor: {r: 0.4245283, g: 0.4245283, b: 0.4245283, a: 1}
   m_BuildTextureStacks: []
 --- !u!114 &4769054787207139984
 MonoBehaviour:

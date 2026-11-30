@@ -11,7 +11,7 @@ namespace CuttingEdge
     {
         public SettingsManager.BoolSetting targetSetting;
         public UnityEvent<bool> updateSettingOnStart;
-        private void Start()
+        private void Awake()
         {
             updateSettingOnStart?.Invoke(SettingsManager.GetBoolSetting(targetSetting));
         }
